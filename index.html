@@ -82,7 +82,7 @@ const f=$('f'),msg=$('msg'),val=k=>$(k).value.trim();
 let blob=null,hasPhoto=false,listed=false,want=[],tn=0;
 const say=(t,k)=>{msg.textContent=t;msg.className=k||''};
 function addTh(d={}){const i=tn++,b=el('div','th');
-  b.innerHTML=`<h3><label for="to${i}">Q6. 올 한 해 감사한 마음을 전하고 싶은 동료가 있나요?</label><span class="tag opt">선택</span></h3><ul class="bl"><li>스탭 및 매니저 모두 선택 가능</li></ul><input type="text" id="to${i}" maxlength="20" style="margin-top:16px"><h3 class="h"><label for="ms${i}">Q7. 해당 동료에게 전하고 싶은 감사 메시지를 작성해 주세요.</label><span class="tag opt">선택</span></h3><ul class="bl"><li>어떤 순간에 어떤 도움을 받았는지, 전하고 싶었던 마음은 무엇인지 자유롭게 작성</li></ul><textarea id="ms${i}" rows="4" maxlength="800" style="margin-top:16px"></textarea>`;
+  b.innerHTML=`<h3><label for="to${i}">Q6. 올 한 해 감사한 마음을 전하고 싶은 동료가 있나요?</label><span class="tag opt">선택</span></h3><ul class="bl"><li>스탭만 선택 가능</li></ul><input type="text" id="to${i}" maxlength="20" style="margin-top:16px"><h3 class="h"><label for="ms${i}">Q7. 해당 동료에게 전하고 싶은 감사 메시지를 작성해 주세요.</label><span class="tag opt">선택</span></h3><ul class="bl"><li>어떤 순간에 어떤 도움을 받았는지, 전하고 싶었던 마음은 무엇인지 자유롭게 작성</li></ul><textarea id="ms${i}" rows="4" maxlength="800" style="margin-top:16px"></textarea>`;
   b.querySelector('input').value=d.to||'';b.querySelector('textarea').value=d.msg||'';
   if($('tl').children.length){const x=el('button','btn rm','이 메시지 빼기');x.type='button';x.onclick=()=>{b.remove();save()};b.append(x)}
   $('tl').append(b);return b}
